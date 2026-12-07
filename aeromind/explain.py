@@ -110,6 +110,10 @@ def explain_revision(old: Schedule, new: Schedule, events: Sequence[DelayEvent],
                 cause = f"it must keep {slot.required_gap_s:.0f}s behind {slot.binding_leader}"
             elif cs in delayed:
                 cause = "its own ETA slipped"
+            elif slot.reason == "expedite":
+                cause = "it is now sped up to open space behind it"
+            elif slot.reason in ("eta", "earliest"):
+                cause = "it no longer needs to speed up or wait"
             else:
                 cause = "the traffic ahead changed"
             lines.append(f"{cs} keeps its place but is re-timed {_signed(dt)} because {cause}.")
