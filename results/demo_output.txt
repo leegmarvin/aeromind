@@ -1,0 +1,182 @@
+
+==============================================================================
+1. Scenario n10-busy-high-s3  (simulation only - not real ATC procedures)
+==============================================================================
+callsign cat   bearing       ETA  max hold
+ACA999   M          6d   T+15:00      967s
+POE478   M         41d   T+15:20      606s
+BAW98    M          9d   T+15:22     1106s
+ACA825   M        -56d   T+16:34     1174s
+ACA854   H        -42d   T+16:48     1395s
+KLM920   M         30d   T+18:00      664s
+KLM215   L          9d   T+20:07      586s
+KLM519   M         33d   T+20:46     1116s
+FLE524   M         -4d   T+21:09      926s
+WJA710   H          7d   T+24:03     1128s
+
+Delays that will be reported later (planners do NOT know these at T+00:00):
+  at T+03:33: ACA999 will report +401s
+  at T+04:54: ACA825 will report +415s
+  at T+05:01: WJA710 will report +203s
+
+==============================================================================
+2. Prediction: what happens if every aircraft simply flies to land at its ETA?
+==============================================================================
+Runway wake-separation violations: 9
+Predicted losses of 3 NM separation: 7
+  T+12:31  ACA999  / POE478  0.4 NM at (8, 0)
+  T+12:38  ACA999  / BAW98   1.1 NM at (8, 0)
+  T+14:10  ACA825  / ACA854  0.7 NM at (8, -0)
+  T+14:33  ACA854  / KLM920  2.5 NM at (8, 1)
+  T+15:20  POE478  / BAW98   0.1 NM at (0, 0)
+  T+20:07  KLM215  / KLM519  1.9 NM at (1, 0)
+  T+20:46  KLM519  / FLE524  1.2 NM at (1, 0)
+
+==============================================================================
+3. Initial Dynamic plan at T+00:00
+==============================================================================
+  Predicted loss of separation: ACA999 and POE478 would be 1.9 NM apart (< 3 NM) at T+12:22 near (8, 1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: BAW98 and ACA825 would be 2.6 NM apart (< 3 NM) at T+14:37 near (7, -1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: ACA825 and KLM920 would be 2.1 NM apart (< 3 NM) at T+15:26 near (8, 1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: WJA710 and KLM215 would be 0.8 NM apart (< 3 NM) at T+16:39 near (24, 3) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: FLE524 and ACA854 would be 2.1 NM apart (< 3 NM) at T+19:12 near (8, -1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: ACA999 and BAW98 would be 1.8 NM apart (< 3 NM) at T+07:23 near (24, 3) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: BAW98 and POE478 would be 1.9 NM apart (< 3 NM) at T+13:19 near (8, 1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: ACA825 and KLM920 would be 2.9 NM apart (< 3 NM) at T+15:32 near (8, 1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: FLE524 and KLM215 would be 2.9 NM apart (< 3 NM) at T+17:48 near (13, 0) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: KLM215 and ACA854 would be 2.9 NM apart (< 3 NM) at T+23:58 near (1, 0) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: ACA825 and POE478 would be 1.3 NM apart (< 3 NM) at T+13:46 near (8, 0) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: WJA710 and KLM215 would be 2.3 NM apart (< 3 NM) at T+17:08 near (24, 3) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: FLE524 and KLM519 would be 1.1 NM apart (< 3 NM) at T+18:25 near (8, 0) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: KLM519 and ACA854 would be 2.9 NM apart (< 3 NM) at T+21:51 near (1, 0) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: ACA825 and ACA999 would be 2.2 NM apart (< 3 NM) at T+13:50 near (9, 0) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: ACA999 and KLM920 would be 2.5 NM apart (< 3 NM) at T+14:59 near (8, 1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: ACA825 and POE478 would be 2.1 NM apart (< 3 NM) at T+13:51 near (8, 1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: POE478 and KLM920 would be 2.9 NM apart (< 3 NM) at T+15:05 near (8, 1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: WJA710 and ACA854 would be 3.0 NM apart (< 3 NM) at T+21:40 near (8, -1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: ACA999 and POE478 would be 2.4 NM apart (< 3 NM) at T+12:25 near (8, 1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: BAW98 and KLM920 would be 2.4 NM apart (< 3 NM) at T+15:03 near (8, 1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: KLM519 and ACA825 would be 2.2 NM apart (< 3 NM) at T+18:04 near (8, -1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: ACA825 and BAW98 would be 3.0 NM apart (< 3 NM) at T+13:39 near (9, 0) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: KLM519 and KLM920 would be 0.6 NM apart (< 3 NM) at T+15:07 near (14, 6) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: ACA999 and BAW98 would be 1.8 NM apart (< 3 NM) at T+07:23 near (24, 3) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: KLM920 and POE478 would be 2.7 NM apart (< 3 NM) at T+15:15 near (8, 1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: KLM519 and ACA825 would be 3.0 NM apart (< 3 NM) at T+18:13 near (7, -1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: ACA825 and ACA854 would be 2.3 NM apart (< 3 NM) at T+14:00 near (8, -1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: FLE524 and KLM920 would be 1.9 NM apart (< 3 NM) at T+20:33 near (8, 0) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: KLM920 and WJA710 would be 3.0 NM apart (< 3 NM) at T+24:16 near (1, 0) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: KLM519 and POE478 would be 1.7 NM apart (< 3 NM) at T+15:59 near (12, 5) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: FLE524 and ACA825 would be 2.5 NM apart (< 3 NM) at T+19:40 near (7, -1) NM; added 20s spacing between them and replanned.
+  Predicted loss of separation: KLM519 and POE478 would be 2.5 NM apart (< 3 NM) at T+15:11 near (13, 7) NM; added 20s spacing between them and replanned.
+  #1  POE478 is expedited 32s (faster approach) to land at T+14:48 and open space for the aircraft behind it.
+  #2  BAW98 lands at T+16:17 (55s after its ETA): it must keep 89s behind POE478 (M->M wake separation + 20s conflict buffer).
+  #3  KLM920 lands at T+17:46 (14s before its ETA): it must keep 89s behind BAW98 (M->M wake separation + 20s conflict buffer).
+  #4  ACA999 lands at T+19:15 (255s after its ETA): it must keep 89s behind KLM920 (M->M wake separation + 20s conflict buffer).
+  #5  KLM519 lands at T+20:24 (22s before its ETA): it must keep 69s behind ACA999 (M->M wake separation).
+  #6  FLE524 lands at T+21:53 (44s after its ETA): it must keep 89s behind KLM519 (M->M wake separation + 20s conflict buffer).
+  #7  ACA825 lands at T+23:22 (408s after its ETA): it must keep 89s behind FLE524 (M->M wake separation + 20s conflict buffer).
+  #8  WJA710 lands at T+24:22 (19s after its ETA): it must keep 60s behind ACA825 (M->H wake separation).
+  #9  ACA854 lands at T+26:18 (570s after its ETA): it must keep 116s behind WJA710 (H->H wake separation + 20s conflict buffer).
+  #10 KLM215 lands at T+29:54 (587s after its ETA): it must keep 216s behind ACA854 (H->L wake separation + 20s conflict buffer).
+
+==============================================================================
+4. Delay reports and Dynamic replanning
+==============================================================================
+
+[T+03:33] new order: POE478 > BAW98 > ACA854 > KLM920 > KLM519 > ACA999 > ACA825 > FLE524 > KLM215 > WJA710
+  - ACA999 reports a 401s delay (new ETA T+21:41).
+  - Predicted loss of separation: POE478 and BAW98 would be 3.0 NM apart (< 3 NM) at T+12:13 near (9, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: BAW98 and ACA825 would be 2.9 NM apart (< 3 NM) at T+13:50 near (7, -1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA825 and KLM920 would be 2.5 NM apart (< 3 NM) at T+14:45 near (8, 1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: FLE524 and ACA854 would be 2.5 NM apart (< 3 NM) at T+20:27 near (8, -1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA825 and POE478 would be 1.5 NM apart (< 3 NM) at T+14:05 near (8, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: POE478 and KLM920 would be 2.9 NM apart (< 3 NM) at T+15:06 near (8, 1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: WJA710 and KLM215 would be 2.5 NM apart (< 3 NM) at T+17:29 near (24, 3) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: FLE524 and ACA999 would be 2.5 NM apart (< 3 NM) at T+18:10 near (11, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA999 and ACA854 would be 2.6 NM apart (< 3 NM) at T+20:15 near (8, -1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: BAW98 and KLM920 would be 2.2 NM apart (< 3 NM) at T+15:14 near (8, 1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA825 and KLM920 would be 2.9 NM apart (< 3 NM) at T+15:18 near (8, 1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: BAW98 and KLM920 would be 2.9 NM apart (< 3 NM) at T+15:18 near (8, 1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA825 and KLM519 would be 2.9 NM apart (< 3 NM) at T+17:38 near (8, 1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: FLE524 and KLM920 would be 1.9 NM apart (< 3 NM) at T+19:38 near (8, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA999 and WJA710 would be 3.0 NM apart (< 3 NM) at T+24:30 near (1, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA999 and ACA825 would be 2.4 NM apart (< 3 NM) at T+19:59 near (7, -1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: FLE524 and WJA710 would be 3.0 NM apart (< 3 NM) at T+24:30 near (1, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: FLE524 and KLM519 would be 1.4 NM apart (< 3 NM) at T+18:41 near (8, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA999 and KLM920 would be 2.1 NM apart (< 3 NM) at T+20:47 near (8, 1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: KLM920 and WJA710 would be 3.0 NM apart (< 3 NM) at T+24:30 near (1, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA825 and POE478 would be 2.3 NM apart (< 3 NM) at T+14:10 near (8, 1) NM; added 20s spacing between them and replanned.
+  - ACA854 moves UP 6 place(s), ahead of KLM920, ACA999, KLM519, FLE524, ACA825, WJA710: lands 541s earlier vs. the previous plan.
+  - KLM920 moves BACK 1 place(s) because letting earlier-ready traffic go first reduces total waiting; lands 128s later vs. the previous plan.
+  - KLM519 keeps its place but is re-timed 39s later because it must keep 69s behind KLM920.
+  - ACA999 moves BACK 2 place(s) because its own ETA slipped; lands 177s later vs. the previous plan.
+  - ACA825 keeps its place but is re-timed 19s later because it must keep 89s behind ACA999.
+  - FLE524 moves BACK 2 place(s) because letting earlier-ready traffic go first reduces total waiting; lands 177s later vs. the previous plan.
+  - KLM215 moves UP 1 place(s), ahead of WJA710: lands 173s earlier vs. the previous plan.
+  - WJA710 moves BACK 2 place(s) because letting earlier-ready traffic go first reduces total waiting; lands 239s later vs. the previous plan.
+  - Compared with keeping the old order: 675s less total delay, and 1 aircraft would have exceeded its holding limit.
+
+[T+04:54] new order: POE478 > BAW98 > KLM920 > KLM215 > KLM519 > ACA999 > ACA854 > WJA710 > FLE524 > ACA825
+  - ACA825 reports a 415s delay (new ETA T+23:29).
+  - Predicted loss of separation: POE478 and BAW98 would be 3.0 NM apart (< 3 NM) at T+12:13 near (9, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: FLE524 and ACA999 would be 3.0 NM apart (< 3 NM) at T+19:05 near (10, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA999 and ACA825 would be 2.9 NM apart (< 3 NM) at T+20:52 near (7, -1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: KLM215 and WJA710 would be 3.0 NM apart (< 3 NM) at T+26:21 near (1, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: KLM920 and ACA854 would be 2.3 NM apart (< 3 NM) at T+15:13 near (8, -1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: FLE524 and KLM519 would be 1.4 NM apart (< 3 NM) at T+18:43 near (8, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA999 and ACA854 would be 2.2 NM apart (< 3 NM) at T+19:42 near (8, -1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: FLE524 and ACA825 would be 2.5 NM apart (< 3 NM) at T+23:21 near (7, -1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA825 and WJA710 would be 3.0 NM apart (< 3 NM) at T+26:43 near (1, 0) NM; added 20s spacing between them and replanned.
+  - KLM920 moves UP 1 place(s), ahead of ACA854: lands 146s earlier vs. the previous plan.
+  - KLM215 moves UP 5 place(s), ahead of ACA854, KLM519, ACA999, ACA825, FLE524: lands 442s earlier vs. the previous plan.
+  - KLM519 keeps its place but is re-timed 15s earlier because it must keep 69s behind KLM215.
+  - ACA999 keeps its place but is re-timed 15s earlier because it must keep 69s behind KLM519.
+  - ACA854 moves BACK 4 place(s) because letting earlier-ready traffic go first reduces total waiting; lands 360s later vs. the previous plan.
+  - WJA710 moves UP 2 place(s), ahead of ACA825, FLE524: lands 208s earlier vs. the previous plan.
+  - FLE524 moves BACK 1 place(s) because letting earlier-ready traffic go first reduces total waiting; lands 160s later vs. the previous plan.
+  - ACA825 moves BACK 3 place(s) because its own ETA slipped; lands 318s later vs. the previous plan.
+  - Compared with keeping the old order: 125s less total delay.
+
+[T+05:01] new order: POE478 > BAW98 > KLM920 > ACA854 > KLM215 > KLM519 > ACA999 > FLE524 > ACA825 > WJA710
+  - WJA710 reports a 203s delay (new ETA T+27:26).
+  - Predicted loss of separation: POE478 and BAW98 would be 3.0 NM apart (< 3 NM) at T+12:13 near (9, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: FLE524 and ACA999 would be 3.0 NM apart (< 3 NM) at T+19:05 near (10, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA999 and ACA825 would be 2.9 NM apart (< 3 NM) at T+20:52 near (7, -1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: KLM920 and ACA854 would be 2.3 NM apart (< 3 NM) at T+15:13 near (8, -1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: FLE524 and KLM519 would be 1.4 NM apart (< 3 NM) at T+18:43 near (8, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA999 and ACA854 would be 2.2 NM apart (< 3 NM) at T+19:42 near (8, -1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: FLE524 and ACA825 would be 2.5 NM apart (< 3 NM) at T+23:21 near (7, -1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA825 and WJA710 would be 3.0 NM apart (< 3 NM) at T+27:23 near (1, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: FLE524 and WJA710 would be 3.0 NM apart (< 3 NM) at T+27:23 near (1, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA999 and KLM519 would be 1.4 NM apart (< 3 NM) at T+19:02 near (8, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: KLM215 and WJA710 would be 3.0 NM apart (< 3 NM) at T+27:21 near (1, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: FLE524 and ACA854 would be 2.5 NM apart (< 3 NM) at T+20:01 near (8, -1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA999 and WJA710 would be 3.0 NM apart (< 3 NM) at T+27:23 near (1, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: FLE524 and KLM519 would be 2.1 NM apart (< 3 NM) at T+18:32 near (8, 1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: KLM519 and ACA854 would be 2.9 NM apart (< 3 NM) at T+22:17 near (1, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: KLM920 and KLM519 would be 2.9 NM apart (< 3 NM) at T+19:14 near (8, 1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: KLM215 and KLM920 would be 2.9 NM apart (< 3 NM) at T+20:33 near (1, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: FLE524 and KLM920 would be 1.7 NM apart (< 3 NM) at T+19:11 near (8, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA825 and KLM519 would be 2.3 NM apart (< 3 NM) at T+23:00 near (8, 1) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: ACA999 and KLM920 would be 1.4 NM apart (< 3 NM) at T+19:14 near (8, 0) NM; added 20s spacing between them and replanned.
+  - Predicted loss of separation: KLM519 and WJA710 would be 3.0 NM apart (< 3 NM) at T+27:18 near (1, 0) NM; added 20s spacing between them and replanned.
+  - ACA854 moves UP 3 place(s), ahead of KLM215, KLM519, ACA999: lands 269s earlier vs. the previous plan.
+  - KLM215 moves BACK 1 place(s) because letting earlier-ready traffic go first reduces total waiting; lands 145s later vs. the previous plan.
+  - KLM519 moves BACK 1 place(s) because letting earlier-ready traffic go first reduces total waiting; lands 145s later vs. the previous plan.
+  - ACA999 moves BACK 1 place(s) because letting earlier-ready traffic go first reduces total waiting; lands 165s later vs. the previous plan.
+  - FLE524 moves UP 1 place(s), ahead of WJA710: lands 79s earlier vs. the previous plan.
+  - ACA825 moves UP 1 place(s), ahead of WJA710: lands 79s earlier vs. the previous plan.
+  - WJA710 moves BACK 2 place(s) because its own ETA slipped; lands 247s later vs. the previous plan.
+  - Compared with keeping the old order: 298s less total delay.
+
+==============================================================================
+5. Comparison on this scenario (scored against the true, delayed traffic)
+==============================================================================
+method       feasible   rwy viol        LoS  avg delay  max delay    holding pos shifts    compute
+FCFS                1          0          0       143s       263s       907s          0       70ms
+Static              0          0          0       202s       729s      1671s         22      338ms
+Dynamic             1          0          0       127s       303s       815s          4      757ms
+Robust              1          0          0       114s       231s       663s          0      462ms
+
+Saved figures\demo_n10-busy-high-s3_conflicts.png and figures\demo_n10-busy-high-s3_timeline.png
+Saved figures/demo.gif
